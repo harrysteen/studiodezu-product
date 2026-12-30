@@ -99,7 +99,7 @@ export function TasksPage() {
         action={<AddButton onClick={openNew}>Add new task</AddButton>}
       />
 
-      <section className="flex flex-col gap-4 rounded-2xl bg-surface px-[22px] py-[18px]">
+      <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface px-[22px] py-[18px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Segmented
             label="Date range"
@@ -141,7 +141,7 @@ export function TasksPage() {
             </span>
             <span className="flex items-baseline gap-3.5">
               <span className="text-muted">{rangeLabel}</span>
-              <Link href="/tasks/completed" className="font-semibold text-accent no-underline">
+              <Link href="/ceo/tasks/completed" className="font-semibold text-accent no-underline">
                 View completed
               </Link>
             </span>
@@ -152,7 +152,7 @@ export function TasksPage() {
 
       <section aria-label="Tasks" className="flex flex-col gap-2.5">
         {list.length === 0 && (
-          <div className="rounded-[14px] bg-surface p-7 text-center text-[15px] text-muted">
+          <div className="rounded-[14px] border border-line bg-surface p-7 text-center text-[15px] text-muted">
             No tasks here. Use Add new task to create one.
           </div>
         )}
@@ -170,7 +170,7 @@ export function TasksPage() {
             <div
               key={t.id}
               className={cn(
-                "flex flex-wrap items-center gap-3.5 rounded-[14px] bg-surface px-4 py-3.5",
+                "flex flex-wrap items-center gap-3.5 rounded-[14px] border border-line bg-surface px-4 py-3.5",
                 t.done && "opacity-70",
                 overdue && "shadow-[inset_3px_0_0_var(--color-danger-dot)]",
               )}
@@ -214,7 +214,7 @@ export function TasksPage() {
               <IconButton
                 label={`Edit ${t.name}`}
                 onClick={edit}
-                className="size-9 rounded-lg bg-transparent text-muted hover:bg-canvas"
+                className="size-9 rounded-lg bg-transparent text-muted hover:bg-seg"
               >
                 <Icon name="edit" size={18} />
               </IconButton>

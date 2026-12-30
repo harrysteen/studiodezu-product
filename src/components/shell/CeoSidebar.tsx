@@ -8,72 +8,64 @@ import { CURRENT_USER } from "@/lib/people";
 import { TAB_LABEL, type ProjectTab } from "@/lib/projects";
 import { useStore } from "@/lib/store";
 import { CATEGORY_STYLE, TASK_CATEGORIES } from "@/lib/tasks";
-import { Icon } from "./ui/Icon";
+import { Icon } from "../ui/Icon";
+import { SidebarFooter, SidebarFrame } from "./SidebarFrame";
 
 const NAV: { href: string; label: string }[] = [
-  { href: "/", label: "Dashboard" },
-  { href: "/tasks", label: "My tasks" },
-  { href: "/calendar", label: "Calendar" },
-  { href: "/projects", label: "Projects" },
-  { href: "/team", label: "Team" },
-  { href: "/finance", label: "Finance" },
-  { href: "/sales", label: "Sales" },
-  { href: "/marketing", label: "Marketing" },
-  { href: "/internal", label: "Internal" },
-  { href: "/compliance", label: "Taxes and compliance" },
-  { href: "/admin", label: "Admin" },
+  { href: "/ceo", label: "Dashboard" },
+  { href: "/ceo/tasks", label: "My tasks" },
+  { href: "/ceo/calendar", label: "Calendar" },
+  { href: "/ceo/projects", label: "Projects" },
+  { href: "/ceo/team", label: "Team" },
+  { href: "/ceo/finance", label: "Finance" },
+  { href: "/ceo/sales", label: "Sales" },
+  { href: "/ceo/marketing", label: "Marketing" },
+  { href: "/ceo/internal", label: "Internal" },
+  { href: "/ceo/compliance", label: "Taxes and compliance" },
+  { href: "/ceo/admin", label: "Admin" },
 ];
 
 const itemBase = "flex min-h-[42px] items-center rounded-lg px-3 text-[15px] no-underline";
-const itemIdle = "font-medium text-ink-2 hover:bg-canvas";
+const itemIdle = "font-medium text-ink-2 hover:bg-seg";
 const subBase = "flex min-h-[38px] items-center justify-between rounded-md px-2.5 text-left text-sm no-underline";
 
 function SubNav({ children }: { children: ReactNode }) {
   return <div className="mt-0.5 mb-1.5 ml-3 flex flex-col gap-px border-l-2 border-line pl-2.5">{children}</div>;
 }
 
-export function Sidebar() {
+export function CeoSidebar() {
   const pathname = usePathname();
   const params = useSearchParams();
   const { tasks, projects } = useStore();
 
   const openTasks = tasks.filter((t) => !t.done);
-  const onTasks = pathname.startsWith("/tasks");
-  const onProjects = pathname.startsWith("/projects");
-  const projectSlug = pathname.match(/^\/projects\/([^/]+)/)?.[1];
+  const onTasks = pathname.startsWith("/ceo/tasks");
+  const onProjects = pathname.startsWith("/ceo/projects");
+  const projectSlug = pathname.match(/^\/ceo\/projects\/([^/]+)/)?.[1];
   const detailProject = projectSlug ? projects.find((p) => p.slug === projectSlug) : undefined;
   const activeCat = params.get("cat");
   const activeTab = (params.get("tab") as ProjectTab) || "current";
   const complianceDue = openTasks.some((t) => t.cat === "Compliance" && t.pri === "High");
 
   return (
-    <aside className="box-border flex max-w-full flex-[1_1_232px] flex-col gap-6 border-r border-line bg-surface px-4 py-6">
-      <div className="flex items-center gap-3 px-2 py-1">
-        <span className="flex size-11 flex-none items-center justify-center rounded-full bg-ink text-[17px] font-bold text-white">
-          {CURRENT_USER.name[0]}
-        </span>
-        <span className="flex flex-col leading-[1.2]">
-          <span className="text-base font-bold">{CURRENT_USER.name}</span>
-          <span className="text-[13px] text-muted">{CURRENT_USER.role}</span>
-        </span>
-      </div>
+    <SidebarFrame home="/ceo" user={{ name: CURRENT_USER.name, role: CURRENT_USER.role }}>
 
       <nav aria-label="Main" className="flex flex-col gap-0.5">
         {NAV.map((item) => {
           const exact = pathname === item.href;
-          const section = item.href !== "/" && pathname.startsWith(item.href);
+          const section = item.href !== "/ceo" && pathname.startsWith(item.href);
 
-          if (item.href === "/tasks") {
+          if (item.href === "/ceo/tasks") {
             return (
               <div key={item.href} className="contents">
                 <Link
-                  href="/tasks"
+                  href="/ceo/tasks"
                   aria-current={onTasks && !activeCat ? "page" : undefined}
                   className={cn(
                     itemBase,
                     "justify-between",
                     onTasks ? "font-bold text-accent" : itemIdle,
-                    onTasks && !activeCat && pathname === "/tasks" && "bg-accent-soft",
+                    onTasks && !activeCat && pathname === "/ceo/tasks" && "bg-accent-soft",
                   )}
                 >
                   {item.label}
@@ -86,7 +78,7 @@ export function Sidebar() {
                       return (
                         <Link
                           key={c}
-                          href={on ? "/tasks" : `/tasks?cat=${c}`}
+                          href={on ? "/ceo/tasks" : `/ceo/tasks?cat=${c}`}
                           aria-pressed={on}
                           className={cn(subBase, on ? "bg-chip font-bold text-ink" : "font-medium text-ink-2")}
                         >
@@ -99,11 +91,11 @@ export function Sidebar() {
                       );
                     })}
                     <Link
-                      href="/tasks/completed"
+                      href="/ceo/tasks/completed"
                       className={cn(
                         subBase,
                         "justify-start gap-2",
-                        pathname === "/tasks/completed" ? "bg-chip font-bold text-ink" : "font-medium text-ink-2",
+                        pathname === "/ceo/tasks/completed" ? "bg-chip font-bold text-ink" : "font-medium text-ink-2",
                       )}
                     >
                       <Icon name="check" size={14} strokeWidth={2.6} />
@@ -115,13 +107,13 @@ export function Sidebar() {
             );
           }
 
-          if (item.href === "/projects") {
+          if (item.href === "/ceo/projects") {
             const tabs: ProjectTab[] = ["current", "pipeline", "completed"];
             return (
               <div key={item.href} className="contents">
                 <Link
-                  href="/projects"
-                  aria-current={pathname === "/projects" ? "page" : undefined}
+                  href="/ceo/projects"
+                  aria-current={pathname === "/ceo/projects" ? "page" : undefined}
                   className={cn(itemBase, onProjects ? "font-bold text-accent" : itemIdle)}
                 >
                   {item.label}
@@ -133,7 +125,7 @@ export function Sidebar() {
                       return (
                         <div key={t} className="contents">
                           <Link
-                            href={t === "current" ? "/projects" : `/projects?tab=${t}`}
+                            href={t === "current" ? "/ceo/projects" : `/ceo/projects?tab=${t}`}
                             aria-pressed={on}
                             className={cn(subBase, on ? "bg-accent-soft font-bold text-accent" : "font-medium text-ink-2")}
                           >
@@ -172,7 +164,7 @@ export function Sidebar() {
               )}
             >
               {item.label}
-              {item.href === "/compliance" && complianceDue && (
+              {item.href === "/ceo/compliance" && complianceDue && (
                 <span className="size-2 rounded-full bg-danger-dot" aria-label="Something is due" />
               )}
             </Link>
@@ -180,12 +172,11 @@ export function Sidebar() {
         })}
       </nav>
 
-      <Link
-        href="/settings"
-        className={cn(itemBase, "mt-auto border-t border-line text-sm font-medium text-muted")}
-      >
-        Settings
-      </Link>
-    </aside>
+      <SidebarFooter>
+        <Link href="/ceo/settings" className={cn(itemBase, pathname.startsWith("/ceo/settings") ? "bg-accent-soft font-semibold text-accent" : "text-sm font-medium text-muted")}>
+          Settings
+        </Link>
+      </SidebarFooter>
+    </SidebarFrame>
   );
 }

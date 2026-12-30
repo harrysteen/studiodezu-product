@@ -97,7 +97,7 @@ export function DashboardProjects() {
               <Link
                 key={p.id}
                 href={projectHref(p)}
-                className="flex flex-col gap-3 rounded-2xl bg-surface p-[18px] text-ink no-underline"
+                className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-[18px] text-ink no-underline"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="flex min-w-0 flex-col gap-0.5">
@@ -164,7 +164,7 @@ export function DashboardProjects() {
       )}
 
       {view === "calendar" && month && (
-        <div className="flex flex-col gap-2.5 rounded-2xl bg-surface p-[18px]">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-[18px]">
           <span className="text-base font-bold">
             {new Date(month.y, month.m, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
           </span>

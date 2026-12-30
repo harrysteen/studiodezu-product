@@ -39,7 +39,7 @@ export function SalaryBanner() {
 
   return (
     <Link
-      href="/team"
+      href="/ceo/team"
       role="status"
       className={cn(
         "flex flex-wrap items-center gap-3.5 rounded-[14px] px-[18px] py-3.5 no-underline",

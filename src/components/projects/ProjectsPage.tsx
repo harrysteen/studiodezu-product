@@ -145,7 +145,7 @@ export function ProjectsPage() {
         )}
       </section>
 
-      <section className="overflow-x-auto rounded-[14px] bg-surface px-[18px] py-3.5">
+      <section className="overflow-x-auto rounded-[14px] border border-line bg-surface px-[18px] py-3.5">
         <div className="mb-2 flex items-baseline justify-between gap-2.5">
           <h2 className="m-0 text-[15px] font-bold">Board split · {TAB_LABEL[tab].toLowerCase()} projects</h2>
           <span className="text-[12.5px] text-muted">Tap a number to filter</span>
@@ -269,7 +269,7 @@ export function ProjectsPage() {
       </section>
 
       {list.length === 0 && view !== "cards" && (
-        <div className="rounded-[14px] bg-surface p-7 text-center text-[15px] text-muted">
+        <div className="rounded-[14px] border border-line bg-surface p-7 text-center text-[15px] text-muted">
           No projects match. Clear the search, the Needs you filter, or the market and type filters.
         </div>
       )}

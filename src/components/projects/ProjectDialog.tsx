@@ -60,7 +60,7 @@ function Section({ title, aside, children, className }: { title: string; aside?:
 
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <IconButton label={label} onClick={onClick} className="size-10 rounded-lg bg-canvas text-muted">
+    <IconButton label={label} onClick={onClick} className="size-10 rounded-lg bg-seg text-muted">
       <Icon name="close" size={16} strokeWidth={2} />
     </IconButton>
   );
@@ -306,7 +306,7 @@ export function ProjectDialog({ open, initial, editing, onClose, onSave, onDelet
                     key={n}
                     className={cn(
                       "inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-[19px] px-3 text-sm font-medium",
-                      on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_1px_#9fd3cc]" : "bg-canvas text-ink-2",
+                      on ? "bg-accent-soft text-accent-ink shadow-[inset_0_0_0_1px_#9fd3cc]" : "bg-seg text-ink-2",
                     )}
                   >
                     <input type="checkbox" checked={on} onChange={() => toggleIn(key, n)} className="m-0 size-4 accent-accent" />

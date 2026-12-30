@@ -23,7 +23,7 @@ import { Icon } from "../ui/Icon";
 
 type TabProps = { data: ProjectDetailData; setData: Dispatch<SetStateAction<ProjectDetailData>> };
 
-const card = "rounded-2xl bg-surface";
+const card = "rounded-2xl border border-line bg-surface";
 const input = "rounded-[10px] border border-line-input px-2.5 text-[15px]";
 const pill = (on: boolean) =>
   on ? "border border-ink bg-ink text-white" : "border border-line-input bg-surface text-ink-2";
@@ -158,7 +158,7 @@ export function UpdatesTab({ p, data, setData }: TabProps & { p: Project }) {
             {byDay.get(d)!.map((u, i) => (
               <article
                 key={i}
-                className={cn("flex gap-3 rounded-[14px] bg-surface px-4 py-3.5", u.needsMe && "shadow-[inset_3px_0_0_var(--color-danger-dot)]")}
+                className={cn("flex gap-3 rounded-[14px] border border-line bg-surface px-4 py-3.5", u.needsMe && "shadow-[inset_3px_0_0_var(--color-danger-dot)]")}
               >
                 <Avatar name={u.who} size={36} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -438,7 +438,7 @@ export function SopTab({
         const n = st.items.filter((_, j) => data.checks[`${i}-${j}`]).length;
         const open = openStage === i;
         return (
-          <div key={st.name} className={cn("rounded-[14px] bg-surface", i === cur && "shadow-[inset_0_0_0_2px_var(--color-accent)]")}>
+          <div key={st.name} className={cn("rounded-[14px] border border-line bg-surface", i === cur && "shadow-[inset_0_0_0_2px_var(--color-accent)]")}>
             <button
               type="button"
               onClick={() => setOpenStage(open ? null : i)}
@@ -645,7 +645,7 @@ export function RefsTab({ data, setData }: TabProps) {
             host = new URL(r.url).hostname.replace(/^www\./, "");
           } catch {}
           return (
-            <div key={r.i} className="flex flex-col gap-2 rounded-[14px] bg-surface p-4">
+            <div key={r.i} className="flex flex-col gap-2 rounded-[14px] border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <span className={cn("rounded-full px-[9px] py-0.5 text-xs font-bold", REF_TYPE_CLASS[r.type])}>{r.type}</span>
                 <RemoveX size={30} label={`Remove ${r.title}`} onClick={() => dropAt(setData, "refs", r.i)} />
@@ -709,7 +709,7 @@ export function PaymentsTab({ p, data, setData }: TabProps & { p: Project }) {
           { label: "Received", value: money(paid), cls: "text-accent" },
           { label: "Outstanding", value: money(fee - paid), cls: "", sub: overdue ? `${money(overdue)} overdue` : "" },
         ].map((s) => (
-          <div key={s.label} className="flex flex-[1_1_160px] flex-col gap-1 rounded-[14px] bg-surface px-[18px] py-4">
+          <div key={s.label} className="flex flex-[1_1_160px] flex-col gap-1 rounded-[14px] border border-line bg-surface px-[18px] py-4">
             <span className="text-[13px] font-semibold text-muted">{s.label}</span>
             <span className={cn("text-[28px] font-bold", s.cls)}>{s.value}</span>
             {s.sub && <span className="text-[12.5px] font-semibold text-danger">{s.sub}</span>}
@@ -719,7 +719,7 @@ export function PaymentsTab({ p, data, setData }: TabProps & { p: Project }) {
       <p className="m-0 text-[13.5px] text-subtle">
         SOP rule: collect the balance before go-live, and never hand over DNS or credentials with money still owed.
       </p>
-      <div className="overflow-x-auto rounded-2xl bg-surface">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
             <tr className="text-left text-[12.5px] text-muted">

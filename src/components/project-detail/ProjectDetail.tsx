@@ -16,7 +16,7 @@ import { BriefTab, CalendarTab, MilestonesTab, PaymentsTab, RefsTab, SopTab, Upd
 type Tab = "updates" | "brief" | "miles" | "sop" | "cal" | "refs" | "pay";
 
 // Stage bar fills from pale to full accent as the project moves through the SOP.
-const STAGE_GRADIENT = ["#bfe3de", "#a3d6cf", "#86c8bf", "#68b9ae", "#4aa99d", "#2b998b", "#178679", "#0b6e69"];
+const STAGE_GRADIENT = ["#e6f9d0", "#d6f5b0", "#c6f190", "#b6ed70", "#abff4f", "#6fb043", "#2f6b2a", "#2a0b4b"];
 
 function stageIndex(p: Project) {
   if (p.tab === "completed") return 7;
@@ -31,7 +31,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       <PageMain>
         <p className="text-muted">
           That project was not found.{" "}
-          <Link href="/projects" className="font-semibold text-accent">
+          <Link href="/ceo/projects" className="font-semibold text-accent">
             Back to projects
           </Link>
         </p>
@@ -74,14 +74,14 @@ function ProjectDetailInner({ p, update }: { p: Project; update: (patch: Partial
 
   return (
     <PageMain className="gap-[18px] pt-6">
-      <Link href="/projects" className="inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-semibold text-subtle no-underline">
+      <Link href="/ceo/projects" className="inline-flex min-h-9 items-center gap-1.5 self-start text-sm font-semibold text-subtle no-underline">
         <Icon name="chevronLeft" size={16} strokeWidth={2} />
         All projects
       </Link>
 
-      <header className="flex flex-wrap items-stretch gap-5 rounded-[18px] bg-surface p-5">
+      <header className="flex flex-wrap items-stretch gap-5 rounded-[18px] border border-line bg-surface p-5">
         <div className="relative box-border flex min-h-[140px] flex-[0_0_200px] items-end rounded-[14px] p-3.5" style={{ background: p.color }}>
-          <span className="flex size-[60px] items-center justify-center rounded-[14px] bg-surface text-[22px] font-bold" style={{ color: p.color }}>
+          <span className="flex size-[60px] items-center justify-center rounded-[14px] border border-line bg-surface text-[22px] font-bold" style={{ color: p.color }}>
             {clientInitials(p.client)}
           </span>
         </div>
@@ -114,7 +114,7 @@ function ProjectDetailInner({ p, update }: { p: Project; update: (patch: Partial
               <Icon name="calendar" />
             </IconButton>
             <Link
-              href="/projects"
+              href="/ceo/projects"
               className="inline-flex min-h-11 items-center rounded-[22px] border border-line-input px-4 text-sm font-semibold text-ink no-underline"
             >
               Edit project
@@ -130,7 +130,7 @@ function ProjectDetailInner({ p, update }: { p: Project; update: (patch: Partial
         </div>
       </header>
 
-      <section aria-label="SOP progress" className="flex flex-col gap-3 rounded-[18px] bg-surface px-5 py-[18px]">
+      <section aria-label="SOP progress" className="flex flex-col gap-3 rounded-[18px] border border-line bg-surface px-5 py-[18px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2.5">
           <span className="text-base font-bold">
             Stage {cur + 1} of 8: {SOP_STAGES[cur]}

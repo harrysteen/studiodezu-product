@@ -81,9 +81,9 @@ export const PIPELINE_STAGES = ["Lead", "Discovery call", "Proposal sent", "Nego
 export const TAB_LABEL: Record<ProjectTab, string> = { current: "Current", pipeline: "Pipeline", completed: "Completed" };
 
 export const HEALTH_CLASS: Record<Health, string> = {
-  "On track": "bg-accent-tint text-accent-ink",
+  "On track": "bg-success-soft text-success",
   "At risk": "bg-danger-soft text-danger",
-  "Waiting on client": "bg-warn-soft text-warn",
+  "Waiting on client": "bg-info-soft text-info",
   Paused: "bg-line-soft text-subtle",
   Delivered: "bg-line-soft text-subtle",
 };
@@ -100,13 +100,13 @@ export const CLIENT_STATUS: Record<ClientStatus, { dot: string; hint: string; bg
 };
 
 export const MARKET_CLASS: Record<Market, string> = {
-  India: "bg-[#fff1e6] text-[#b4410c]",
+  India: "bg-[#fdeee3] text-[#b4410c]",
   USA: "bg-info-soft text-info",
 };
 
 export const TYPE_CLASS: Record<ProjectType, string> = {
   "One-time": "bg-line-soft text-subtle",
-  Retainer: "bg-accent-tint text-accent-ink",
+  Retainer: "bg-lime-soft text-violet-deep",
 };
 
 export const BANNER_SWATCHES: [string, string][] = [
@@ -185,7 +185,7 @@ export function kanbanLanes(tab: ProjectTab): { name: string; hint: string; matc
 }
 
 export function projectHref(p: Pick<Project, "slug">) {
-  return `/projects/${p.slug}`;
+  return `/ceo/projects/${p.slug}`;
 }
 
 type Seed = [

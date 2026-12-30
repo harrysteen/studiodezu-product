@@ -1,7 +1,5 @@
-import { Dashboard } from "@/components/dashboard/Dashboard";
-
-export const metadata = { title: "Dashboard" };
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <Dashboard />;
+  redirect("/login");
 }

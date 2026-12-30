@@ -16,7 +16,7 @@ export function ProgressBar({ pct, height = 6, className }: Props) {
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+      <div className="h-full rounded-full bg-lime" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
     </div>
   );
 }

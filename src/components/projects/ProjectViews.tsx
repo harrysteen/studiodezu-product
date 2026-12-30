@@ -62,7 +62,7 @@ export function ProjectCard({ p, onEdit }: { p: Project; onEdit: () => void }) {
   const d = dueInfo(p);
   const cs = CLIENT_STATUS[p.clientStatus];
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl bg-surface">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="relative flex h-[84px] items-end px-[18px]" style={{ background: p.color }}>
         <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2.5 py-[3px] text-xs font-bold text-ink-2">
           <span className="size-[7px] rounded-full" style={{ background: cs.dot }} />
@@ -199,7 +199,7 @@ export function KanbanView({ tab, items }: { tab: ProjectTab; items: Project[] }
 export function ListView({ items, onEdit }: { items: Project[]; onEdit: (p: Project) => void }) {
   const th = "border-b border-line px-2.5 py-3 font-semibold";
   return (
-    <div className="overflow-x-auto rounded-2xl bg-surface">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
       <table className="w-full min-w-[820px] border-collapse text-sm">
         <thead>
           <tr className="text-left text-[12.5px] text-muted">
@@ -291,7 +291,7 @@ export function TimelineView({ items, onEdit }: { items: Project[]; onEdit: (p: 
     });
 
   return (
-    <div className="overflow-x-auto rounded-2xl bg-surface p-[18px]">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-surface p-[18px]">
       <div className="flex min-w-[760px] flex-col gap-2.5">
         <div className="grid grid-cols-[200px_minmax(0,1fr)] items-end gap-3">
           <span className="text-[12.5px] font-semibold text-muted">Project</span>
@@ -313,7 +313,7 @@ export function TimelineView({ items, onEdit }: { items: Project[]; onEdit: (p: 
               <span className="text-sm font-bold">{p.name}</span>
               <span className="text-xs text-muted">{p.lead || "Not named"}</span>
             </button>
-            <div className="relative h-[30px] rounded-md bg-canvas">
+            <div className="relative h-[30px] rounded-md bg-seg">
               <span
                 className="absolute top-[3px] bottom-[3px] flex items-center overflow-hidden rounded-md px-2 text-xs font-semibold whitespace-nowrap text-white"
                 style={{ left: `${pos(p.start)}%`, width: `${Math.max(2, pos(p.end) - pos(p.start))}%`, background: p.color }}

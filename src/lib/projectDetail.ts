@@ -41,14 +41,14 @@ export const DELIV_STATUS_CLASS: Record<DelivStatus, string> = {
   "Not started": "bg-line-soft text-subtle",
   "In progress": "bg-info-soft text-info",
   "In review": "bg-warn-soft text-warn",
-  Approved: "bg-accent-tint text-accent-ink",
+  Approved: "bg-success-soft text-success",
 };
 
 export const PAY_STATUS_CLASS: Record<PayStatus, string> = {
   Scheduled: "bg-line-soft text-subtle",
   Sent: "bg-info-soft text-info",
   Overdue: "bg-danger-soft text-danger",
-  Paid: "bg-accent-tint text-accent-ink",
+  Paid: "bg-success-soft text-success",
 };
 
 export const REF_TYPE_CLASS: Record<RefType, string> = {

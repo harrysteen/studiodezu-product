@@ -36,7 +36,7 @@ export function Modal({ open, onClose, onSubmit, labelledBy, maxWidth = 560, cla
           e.preventDefault();
           onSubmit(e);
         }}
-        className={cn("w-full rounded-[18px] bg-surface shadow-modal", className)}
+        className={cn("w-full rounded-[18px] border border-line bg-surface shadow-modal", className)}
         style={{ maxWidth }}
       >
         {children}

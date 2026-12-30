@@ -66,7 +66,7 @@ export function Dashboard() {
       <SalaryBanner />
 
       <section aria-label="At a glance" className="flex flex-wrap items-stretch gap-4">
-        <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-3.5 rounded-2xl bg-surface px-[22px] py-5">
+        <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-3.5 rounded-2xl border border-line bg-surface px-[22px] py-5">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <span className="text-sm font-semibold text-muted">Revenue</span>
             <div className="flex items-center gap-2">
@@ -93,15 +93,15 @@ export function Dashboard() {
           <span className="text-[44px] leading-none font-bold tracking-[-0.02em] text-danger">{REVENUE[cur]}</span>
           <span className="text-[13px] text-muted">
             Received this week ·{" "}
-            <Link href="/finance" className="font-semibold text-accent no-underline">
+            <Link href="/ceo/finance" className="font-semibold text-accent no-underline">
               Finance
             </Link>
           </span>
         </div>
 
         <Link
-          href="/projects"
-          className="flex min-w-0 flex-[1_1_170px] flex-col justify-between gap-3.5 rounded-2xl bg-surface px-[22px] py-5 text-ink no-underline"
+          href="/ceo/projects"
+          className="flex min-w-0 flex-[1_1_170px] flex-col justify-between gap-3.5 rounded-2xl border border-line bg-surface px-[22px] py-5 text-ink no-underline"
         >
           <span className="text-sm font-semibold text-muted">Active projects</span>
           <span className="text-[44px] leading-none font-bold">{current.length}</span>
@@ -112,7 +112,7 @@ export function Dashboard() {
 
         <div className="relative flex flex-[0_1_auto] items-center gap-3" ref={menuRef}>
           <Link
-            href="/calendar"
+            href="/ceo/calendar"
             aria-label="My calendar"
             className="flex size-[72px] items-center justify-center rounded-full bg-surface text-ink no-underline"
           >
@@ -133,16 +133,16 @@ export function Dashboard() {
               className="absolute top-[82px] right-0 z-[5] flex w-[230px] flex-col rounded-xl bg-surface p-1.5 shadow-pop"
             >
               {[
-                ["/tasks?new=1", "Add new task"],
-                ["/projects?new=1", "Add new project"],
-                ["/finance", "Record a payment"],
-                ["/sales", "Log a new lead"],
+                ["/ceo/tasks?new=1", "Add new task"],
+                ["/ceo/projects?new=1", "Add new project"],
+                ["/ceo/finance", "Record a payment"],
+                ["/ceo/sales", "Log a new lead"],
               ].map(([href, label]) => (
                 <Link
                   key={href}
                   role="menuitem"
                   href={href}
-                  className="flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-ink no-underline hover:bg-canvas"
+                  className="flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-ink no-underline hover:bg-seg"
                 >
                   {label}
                 </Link>
@@ -152,7 +152,7 @@ export function Dashboard() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-2.5 rounded-2xl bg-surface px-[22px] py-5">
+      <section className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface px-[22px] py-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="m-0 text-xl font-bold">My tasks</h2>
           <Segmented
@@ -198,7 +198,7 @@ export function Dashboard() {
             );
           })}
         </div>
-        <Link href="/tasks" className="self-start py-1.5 text-sm font-semibold text-accent no-underline">
+        <Link href="/ceo/tasks" className="self-start py-1.5 text-sm font-semibold text-accent no-underline">
           All tasks
         </Link>
       </section>

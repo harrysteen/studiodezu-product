@@ -19,12 +19,12 @@ export type Task = {
 };
 
 export const CATEGORY_STYLE: Record<TaskCategory, { color: string; bg: string }> = {
-  Projects: { color: "#0b6e69", bg: "#e0f2ef" },
-  Finance: { color: "#1d4ed8", bg: "#e6edfd" },
-  Sales: { color: "#6d28d9", bg: "#efe8fd" },
+  Projects: { color: "#2a0b4b", bg: "#efe9f7" },
+  Finance: { color: "#3d3fb8", bg: "#ebebfb" },
+  Sales: { color: "#7a3fb8", bg: "#f3ecfb" },
   Marketing: { color: "#a3156b", bg: "#fbe6f1" },
-  Compliance: { color: "#334155", bg: "#e8ecf1" },
-  Admin: { color: "#3f6212", bg: "#ecf5dc" },
+  Compliance: { color: "#4a4455", bg: "#efedf2" },
+  Admin: { color: "#5b6b13", bg: "#f2f5dc" },
 };
 
 export const PRIORITY_CLASS: Record<Priority, string> = {
